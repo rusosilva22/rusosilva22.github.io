@@ -1,273 +1,168 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Erick Silva | Portfolio</title>
-    <!-- Import Oswald font from Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --bg: #1e1e1e;           /* Darkish grey background */
-            --card-bg: #2d2d2d;      /* Slightly lighter dark grey for cards */
-            --border-color: #3f3f46;  /* Neutral border color */
-            --accent: #cbd5e1;        /* Light slate grey for subtitle text */
-            --accent-hover: #ffffff;  
-            --text-heading: #ffffff;  /* Pure white for Erick Silva & section titles */
-            --text-body: #ffffff;     /* Pure white for body paragraphs */
-            --text-muted: #a1a1aa;    
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Erick Silva | Biochemistry</title>
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%22.9em%22 font-size=%2290%22&gt;🧪&lt;/text&gt;&lt;/svg&gt;">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#e4e4e4;--bg2:#e4e4e4;--card:#9c9c9c;--card-h:#8e8e8e;--panel:#f5f5f5;--ink:#111;--ink-d:#111;--mut:#444;--acc:#a6a6a6;--line:#a3a3a3;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 
-        * {
-            box-sizing: border-box;
-        }
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg);
-            color: var(--text-body);
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 3rem 1.5rem;
-            text-align: left;
-        }
-
-        /* Header Styling */
-        header {
-            text-align: left;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        h1 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 3.2rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--text-heading);
-            margin: 0 0 0.5rem 0;
-        }
-
-        p.subtitle {
-            font-size: 1.25rem;
-            color: var(--accent);
-            margin: 0 0 1.2rem 0;
-            font-weight: 500;
-        }
-
-        .links {
-            display: flex;
-            gap: 0.8rem;
-            flex-wrap: wrap;
-        }
-
-        .links a {
-            color: #ffffff;
-            background-color: #334155;
-            border: 1px solid #475569;
-            padding: 0.4rem 1rem;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: all 0.2s ease;
-        }
-
-        .links a:hover {
-            background-color: #475569;
-            color: #ffffff;
-            border-color: #94a3b8;
-        }
-
-        /* Section Headers */
-        section {
-            margin: 2.5rem 0;
-        }
-
-        h2 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.8rem;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            color: var(--text-heading);
-            border-bottom: 2px solid #e2e8f0;
-            display: inline-block;
-            padding-bottom: 4px;
-            margin-bottom: 1.5rem;
-        }
-
-        p {
-            font-size: 1.05rem;
-            color: var(--text-body);
-        }
-
-        /* Card Container Styling */
-        .card {
-            background-color: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
-            border: 1px solid var(--border-color);
-        }
-
-        .card h3 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.3rem;
-            letter-spacing: 0.5px;
-            color: var(--text-heading);
-            margin-top: 0;
-            margin-bottom: 0.8rem;
-        }
-
-        /* Clickable Tags */
-        .tags {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 1rem;
-        }
-
-        .tag-link {
-            text-decoration: none;
-        }
-
-        .tag {
-            background-color: #1f2937;
-            color: #38bdf8;
-            border: 1px solid #374151;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            display: inline-block;
-            transition: all 0.2s ease;
-            cursor: pointer;
-        }
-
-        .tag-link:hover .tag {
-            background-color: #38bdf8;
-            color: #0f172a;
-            border-color: #38bdf8;
-            transform: translateY(-2px);
-        }
-
-        /* Links in Projects */
-        .project-link {
-            display: inline-block;
-            margin-top: 1rem;
-            color: #38bdf8;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .project-link:hover {
-            text-decoration: underline;
-        }
-
-        footer {
-            text-align: left;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border-color);
-            margin-top: 3rem;
-        }
-    </style>
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:0 22px 64px}
+header{background:var(--bg2);margin:0 -22px 36px;padding:56px 22px 36px;border-bottom:1px solid var(--line)}
+header>div{max-width:760px;margin:0 auto}
+h1{font:700 clamp(2.2rem,6vw,3.2rem)/1.1 "DM Sans",system-ui,sans-serif;margin:0 0 10px}
+.tag{margin:0 0 22px;color:var(--mut);max-width:34em}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{color:var(--ink-d);background:var(--acc);padding:8px 16px;border-radius:4px;text-decoration:none;font-weight:600;font-size:.95rem}
+.links a:hover{background:#fff}
+.links button{all:unset;cursor:pointer;color:var(--ink-d);background:var(--acc);padding:8px 16px;border-radius:4px;font-weight:600;font-size:.95rem}
+.links button:hover{background:#fff}
+.links button:focus-visible{outline:3px solid #111}
+.links button[hidden]{display:none}
+.res{background:var(--panel);color:var(--ink-d);border-radius:6px;padding:6px 20px 18px;margin-top:12px}
+.res h3{font:700 1.05rem/1.3 "DM Sans",system-ui,sans-serif;margin:14px 0 4px}
+.res p{font-size:.97rem}
+.res .links{margin-top:12px}
+h2{font:700 1.7rem/1.2 "DM Sans",system-ui,sans-serif;margin:44px 0 12px}
+section+section{border-top:2px solid var(--line);margin-top:40px}
+section+section h2{margin-top:28px}
+p{margin:0 0 14px;max-width:40em}
+.lead{color:var(--mut)}
+.item{margin-bottom:12px;border-radius:6px;overflow:hidden;background:var(--card);transition:background .2s}
+.item:hover{background:var(--card-h)}
+.dd{all:unset;color:#111;box-sizing:border-box;display:flex;width:100%;justify-content:space-between;align-items:center;gap:16px;padding:16px 18px;cursor:pointer;font-weight:600;line-height:1.35}
+.dd:focus-visible{outline:3px solid #111;outline-offset:-3px}
+.dd svg{flex:none;width:20px;height:20px;transition:transform .35s ease}
+.open .dd svg{transform:rotate(180deg)}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.open .panel{grid-template-rows:1fr}
+.inner{overflow:hidden}
+.body{background:var(--panel);color:var(--ink-d);margin:0 10px 10px;padding:6px 20px 14px;border-radius:4px}
+.body h3{font:700 1rem/1.3 "DM Sans",system-ui,sans-serif;margin:16px 0 4px;color:#111}
+.body p{margin:0 0 6px;font-size:.97rem;max-width:none}
+.beyond{background:var(--bg2);border-radius:4px;padding:6px 24px 20px;border:1px solid var(--line)}
+footer{margin-top:40px;color:var(--mut);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.panel,.dd svg,.item{transition:none}}
+</style>
 </head>
 <body>
-
-    <div class="container">
-        <!-- 1. Header Section at the Very Top -->
-        <header>
-            <h1>Erick Silva</h1>
-            <p class="subtitle">Biochemistry | Kinetic Modeling & Laboratory Analysis</p>
-            <div class="links">
-                <a href="https://github.com/rusosilva22" target="_blank">GitHub</a>
-                <a href="https://www.linkedin.com/in/erick-silva-815038218" target="_blank">LinkedIn</a>
-                <a href="mailto:e.silva.biochem@gmail.com">Email</a>
-                <a href="https://www.instagram.com/ruso.silva/?hl=en" target="_blank">Instagram</a>
-                <a href="https://boxd.it/iryw3" target="_blank" rel="noopener noreferrer" class="btn">Letterboxd</a>
-            </div>
-        </header>
-
-        <!-- 2. About Me Section -->
-        <section id="about">
-            <h2>About Me</h2>
-            <p>
-                Biochemistry graduate with experience in laboratory techniques, molecular analysis, and kinetic modeling. 
-                Interested in biotechnology, quality assurance, and computational analysis.
-            </p>
-        </section>
-
-        <!-- 3. TOOLS FOR NEW GRADS SECTION -->
-    <section class="tools-section">
-      <h2>Tools for New Grads</h2>
-      <p class="section-description">
-    Here are some tools I am using in my life post grad for job hunting and planning out my future. Feel free to use any of them ! (Just make a copy prior to use)
-  </p>
-      
-  <div class="links">
-    <a href="https://docs.google.com/spreadsheets/d/1hToYMLNeZ_TFMLLHFEQJCIaIWAWez5BQRHKjIcyli3c/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn">Job Tracker</a>
-  </div>
+<header><div>
+<h1>Erick Silva</h1>
+<p class="tag">Biochemistry graduate from UC Santa Barbara, based in San Diego. Looking for my first role in biotech or pharma anywhere in California, especially the Bay Area.</p>
+<nav class="links" aria-label="Professional links">
+<a href="https://www.linkedin.com/in/erick-silva-815038218" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://github.com/rusosilva22" target="_blank" rel="noopener">GitHub</a>
+<a href="mailto:e.silva.biochem@gmail.com">Email</a>
+<a href="Erick_Silva_Resume.pdf" download>Download resume</a>
+</nav>
+</div></header>
+<main>
+<section>
+<h2>About me</h2>
+<p>Chemistry was the one subject in high school that genuinely challenged me, and I’ve been chasing that feeling ever since. That curiosity led me to biochemistry at UC Santa Barbara, where I built hands-on experience in laboratory techniques, molecular analysis, and kinetic modeling. I’m at my best where the lab meets computation, whether that’s running PCR at the bench or modeling enzyme reactions in MATLAB. Now I’m looking to start my career in biotechnology, where I can keep growing, keep being challenged, and contribute to work that matters.</p>
 </section>
 
-        <!-- 4. Technical & Laboratory Skills Section -->
-        <section id="skills">
-            <h2>Technical & Laboratory Skills</h2>
-            
-            <div class="card">
-                <h3>Laboratory Techniques</h3>
-                <div class="tags">
-                    <a href="#" class="tag-link"><span class="tag">Sterile Technique</span></a>
-                    <a href="#" class="tag-link"><span class="tag">Thermocyclers / PCR</span></a>
-                    <a href="#" class="tag-link"><span class="tag">Gel Documentation</span></a>
-                    <a href="#" class="tag-link"><span class="tag">PPE & Lab Safety</span></a>
-                </div>
-            </div>
+<section>
+<h2>Lab experience, by instrument</h2>
+<p class="lead">Choose an instrument to see how I used it and in which experiments.</p>
 
-            <div class="card">
-                <h3>Computational & Software</h3>
-                <div class="tags">
-                    <a href="#" class="tag-link"><span class="tag">MATLAB</span></a>
-                    <a href="#" class="tag-link"><span class="tag">Kinetic Modeling</span></a>
-                    <a href="#" class="tag-link"><span class="tag">Git & GitHub</span></a>
-                </div>
-            </div>
-        </section>
+<div class="item"><button class="dd" aria-expanded="false">Experience with the Shimadzu UV-Vis spectrophotometer<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l6 6 6-6"/></svg></button><div class="panel"><div class="inner"><div class="body">
+<h3>Acetylcholinesterase assay</h3>
+<p>I designed and ran an enzyme kinetics assay, tracking absorbance at 412 nm for 200 seconds. The enzyme splits acetylthiocholine, and the product reacts with DTNB to give a yellow signal. I blanked and auto-zeroed the instrument, set up eight substrate conditions in duplicate, and added the enzyme last to start each reaction. Clean initial rates that level off at high substrate let you fit Km and Vmax.</p>
+<h3>β-galactosidase inhibition</h3>
+<p>Using ONPG, which turns yellow when cleaved, I read activity at 410 nm across four substrate levels and three levels of the inhibitor IPTG. Comparing how the rates shifted showed the type of inhibition.</p>
+<h3>Silver nanoparticle characterization</h3>
+<p>After synthesizing and purifying silver nanoparticles, I scanned 200 to 800 nm against a water baseline. An absorbance peak near 420 nm confirmed the nanoparticles.</p>
+</div></div></div></div>
 
-        <!-- 5. Projects Section -->
-        <section id="projects">
-            <h2>Projects</h2>
-            
-            <div class="card">
-                <h3>Enzyme Kinetics Simulation (MATLAB)</h3>
-                <p>Calculates and models zero-order and first-order Michaelis-Menten enzyme reaction rates and substrate consumption over time using ODE solvers.</p>
-                <div class="tags">
-                    <a href="#" class="tag-link"><span class="tag">MATLAB</span></a>
-                    <a href="#" class="tag-link"><span class="tag">ode45</span></a>
-                    <a href="#" class="tag-link"><span class="tag">Biochemistry</span></a>
-                </div>
-                <div>
-                    <a href="https://github.com/rusosilva22/Enzyme-Kinetics" class="project-link" target="_blank">View Repository →</a>
-                </div>
-            </div>
-        </section>
+<div class="item"><button class="dd" aria-expanded="false">Experience with fluorescence: Shimadzu spectrofluorophotometer and Tecan Spark plate reader<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l6 6 6-6"/></svg></button><div class="panel"><div class="inner"><div class="body">
+<h3>DAPI and calf thymus DNA</h3>
+<p>On the spectrofluorophotometer I excited DAPI at 360 nm and scanned emission from 400 to 600 nm while adding DNA in small steps. DAPI fluoresces more when it binds AT-rich DNA, so the signal rose with DNA, and Scatchard analysis estimated binding sites per base pair.</p>
+<h3>DNA aptamer binding to tetracycline</h3>
+<p>I measured how strongly the OTC5 aptamer binds tetracycline by fluorescence on a Tecan Spark. After heating and snap-cooling the DNA, I made serial dilutions against a non-binding control, varied sodium chloride and magnesium chloride in a two-by-two design, and incubated the plate for an hour. Fitting the curve gives a dissociation constant to compare with the published value.</p>
+<h3>DNA-templated silver nanoclusters</h3>
+<p>I reduced silver on a single-stranded DNA template and checked for fluorescence under UV light, with a no-DNA control alongside.</p>
+</div></div></div></div>
 
-        <!-- 6. Footer at the Very Bottom -->
-        <footer>
-            <p>© 2026 Erick Silva. Hosted on GitHub Pages.</p>
-        </footer>
-    </div>
+<div class="item"><button class="dd" aria-expanded="false">Experience with the Jasco J-1500 circular dichroism spectrophotometer<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l6 6 6-6"/></svg></button><div class="panel"><div class="inner"><div class="body">
+<h3>DNA conformations and salt effects</h3>
+<p>I prepared G-quadruplex and B-form DNA samples in different salts, heated and chilled them, and scanned from 320 to 200 nm after a buffer baseline. Each structure gives a different spectral signature, which shows how the environment changes DNA shape.</p>
+</div></div></div></div>
 
+<div class="item"><button class="dd" aria-expanded="false">Experience with the Waters UPLC-MS<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l6 6 6-6"/></svg></button><div class="panel"><div class="inner"><div class="body">
+<h3>Mass spectrometry and peptide mapping</h3>
+<p>I denatured BSA with urea, reduced it with DTT, and digested it with trypsin at 37 °C before running the peptides on the UPLC-MS with formic acid. Peptide masses that map back to BSA confirm the protein.</p>
+</div></div></div></div>
+
+<div class="item"><button class="dd" aria-expanded="false">Experience with the Wyatt DynaPro NanoStar light scattering instrument<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l6 6 6-6"/></svg></button><div class="panel"><div class="inner"><div class="body">
+<h3>Freeze-thaw stability of proteins</h3>
+<p>I put BSA and carbonic anhydrase through zero to four freeze-thaw cycles, using liquid nitrogen, then measured particle size by dynamic light scattering. Growth in size with more cycles points to aggregation.</p>
+</div></div></div></div>
+
+<div class="item"><button class="dd" aria-expanded="false">Experience with NMR spectroscopy and MestReNova<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l6 6 6-6"/></svg></button><div class="panel"><div class="inner"><div class="body">
+<h3>Lysozyme histidine titration</h3>
+<p>I prepared eight phosphate buffer mixes with DSS as a reference, collected 1D proton spectra, and processed them in MestReNova to follow a histidine in lysozyme as conditions changed.</p>
+<h3>RNA tetraloop structure</h3>
+<p>I used RNAfold, TopSpin, and ChimeraX to predict RNA folding energies and assign 1D and 2D NMR spectra.</p>
+</div></div></div></div>
+
+<div class="item"><button class="dd" aria-expanded="false">Experience with gel electrophoresis and gel documentation<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l6 6 6-6"/></svg></button><div class="panel"><div class="inner"><div class="body">
+<h3>DNA nanostructure assembly</h3>
+<p>I annealed oligonucleotides into nanostructures by slow cooling over about 24 hours and cast polyacrylamide gels in a Bio-Rad Mini-PROTEAN system to check assembly.</p>
+<h3>Nanostructure stability against DNase</h3>
+<p>I exposed a nanostructure and a plain duplex to DNase over a time course, ran the samples at 100 V for an hour, stained with GelRed, imaged on a gel doc, and quantified bands in ImageJ to estimate degradation rates.</p>
+</div></div></div></div>
+
+<div class="item"><button class="dd" aria-expanded="false">Experience with sterile technique and bacterial culture<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l6 6 6-6"/></svg></button><div class="panel"><div class="inner"><div class="body">
+<h3>Growth inhibition of E. coli K12</h3>
+<p>Working near a Bunsen burner, I grew cultures at 37 °C, treated them with DNA, silver nanoparticles, buffer, or carbenicillin, then serially diluted and plated them to count colonies.</p>
+</div></div></div></div>
+
+<div class="item"><button class="dd" aria-expanded="false">Experience with protein crystallography<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l6 6 6-6"/></svg></button><div class="panel"><div class="inner"><div class="body">
+<h3>Hanging-drop crystallization of lysozyme</h3>
+<p>I screened lysozyme in a 24-well plate, varying protein concentration against sodium chloride and PEG conditions at pH 4.5, and checked the drops under a Leica stereo microscope for crystals over several days.</p>
+</div></div></div></div>
+</section>
+
+<section>
+<h2>Resources for new grads</h2>
+<p class="lead">These are tools I’m using in my own job search. If you’re an undergrad or new grad in a similar spot, feel free to use them too.</p>
+<div class="res">
+<h3>Job application tracker</h3>
+<p>The Google Sheet I use to keep track of the jobs I apply to.</p>
+<nav class="links" aria-label="Job tracker links">
+<a href="https://docs.google.com/spreadsheets/d/1hToYMLNeZ_TFMLLHFEQJCIaIWAWez5BQRHKjIcyli3c/edit?usp=sharing" target="_blank" rel="noopener">View the tracker</a>
+<a href="https://docs.google.com/spreadsheets/d/1hToYMLNeZ_TFMLLHFEQJCIaIWAWez5BQRHKjIcyli3c/copy" target="_blank" rel="noopener">Make your own copy</a>
+</nav>
+</div>
+</section>
+
+<section>
+<h2>Beyond the lab</h2>
+<div class="beyond">
+<p style="margin-top:18px">The lab challenges me mentally, and soccer and the gym challenge me physically. I believe staying healthy is a big part of showing up sharp for everything else. When I want to unwind, I watch and enjoy films, then log them on Letterboxd.</p>
+<nav class="links" aria-label="Personal links">
+<a href="https://boxd.it/iryw3" target="_blank" rel="noopener">Letterboxd</a>
+<a href="https://www.instagram.com/ruso.silva/" target="_blank" rel="noopener">Instagram</a>
+</nav>
+</div>
+</section>
+<footer>Erick Silva · San Diego, California</footer>
+</main>
+<script>
+document.querySelectorAll('.dd').forEach(function(b){
+  b.addEventListener('click',function(){
+    var it=b.parentElement,o=it.classList.toggle('open');
+    b.setAttribute('aria-expanded',o?'true':'false');
+  });
+});
+</script>
 </body>
 </html>
